@@ -87,7 +87,7 @@ async function recognizeBus() {
 
     const timeout = setTimeout(() => {
         controller.abort();
-    }, 45000);
+    }, 180000);
 
     try {
         // 현재 카메라 화면을 사진으로 변환
