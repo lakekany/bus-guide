@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>버스 번호 음성 안내</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>버스 번호 음성 안내</h1>
+    </header>
+
+    <main>
+        <div class="camera-box">
+            <video id="camera"
+                   autoplay
+                   playsinline
+                   muted
+                   aria-label="실시간 카메라 화면">
+            </video>
+
+            <div class="guide-line"
+                 aria-hidden="true"></div>
+        </div>
+
+        <p id="status" role="status">
+            카메라 연결 중
+        </p>
+
+        <section class="result-box"
+                 aria-label="버스 인식 결과">
+
+            <p>인식된 버스 번호</p>
+
+            <div id="result" aria-live="polite">--</div>
+
+        </section>
+
+        <button id="capture" disabled>
+            버스 번호 인식
+        </button>
+
+        <button id="restart" hidden>
+            카메라 다시 연결
+        </button>
+
+        <p class="description">
+            버스 정면을 향해 카메라를 비추고
+            인식 버튼을 눌러주세요.
+        </p>
+
+        <p class="description">
+            촬영한 사진은 번호 분석을 위해
+            Google AI 서버로 전송됩니다.
+        </p>
+
+        <canvas id="canvas" hidden></canvas>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
